@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meep Managed Services | Reliable IT, Managed Simply</title>
+  <meta name="description" content="Meep Managed Services provides proactive IT support, cybersecurity, and cloud management for growing businesses."/>
+  <style>
+    :root{
+      --bg: #0b1020;
+      --bg-soft: #121836;
+      --card: #171f45;
+      --text: #e6ebff;
+      --muted: #aab4e6;
+      --brand: #6ee7ff;
+      --brand-2: #a78bfa;
+      --ok: #8bffb0;
+      --warn: #ffd27a;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      font-synthesis: style;
+      color-scheme: dark;
+    }
+
+    *{box-sizing: border-box;}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px circle at 20% -10%, #1b2a6b 0%, transparent 60%),
+        radial-gradient(1000px circle at 110% 10%, #3a1d7b 0%, transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a{color: inherit; text-decoration: none;}
+    .container{width: min(1120px, 92%); margin: 0 auto;}
+
+    /* Nav */
+    header{
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11,16,32,.75);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; padding: 14px 0;
+    }
+    .logo{
+      display:flex; gap:10px; align-items:center; font-weight: 800; letter-spacing:.3px;
+    }
+    .logo-badge{
+      width: 36px; height:36px; display:grid; place-items:center;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      border-radius: 10px; color:#081024; font-weight:900;
+      box-shadow: 0 6px 18px rgba(110,231,255,.35);
+    }
+    .nav-links{display:flex; gap:16px; font-size: 14px; color: var(--muted);}
+    .nav-links a{padding: 8px 10px; border-radius: 10px;}
+    .nav-links a:hover{background: rgba(255,255,255,.06); color: var(--text);}
+    .nav-cta{
+      font-weight:700; font-size:14px; padding:10px 14px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color:#081024; box-shadow: var(--shadow);
+    }
+    .nav-cta:hover{transform: translateY(-1px);}
+
+    /* Sections */
+    section{padding: 64px 0;}
+    .section-title{
+      font-size: clamp(22px, 3.2vw, 30px);
+      margin:0 0 10px 0;
+      letter-spacing:.2px;
+    }
+    .section-sub{color: var(--muted); margin:0 0 26px 0;}
+
+    /* Hero */
+    .hero{
+      padding-top: 56px; padding-bottom: 70px;
+      display:grid; grid-template-columns: 1.1fr .9fr; gap:30px; align-items:center;
+    }
+    @media (max-width: 900px){.hero{grid-template-columns:1fr;}}
+    .hero h1{
+      font-size: clamp(30px, 4.2vw, 46px);
+      margin:0 0 12px 0; line-height:1.12;
+    }
+    .hero p{color: var(--muted); font-size: clamp(15px, 2.2vw, 18px);}
+    .hero-actions{margin-top: 18px; display:flex; gap:12px; flex-wrap:wrap;}
+    .btn{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 12px 16px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      background: #0e1430; border:1px solid rgba(255,255,255,.08);
+      box-shadow: var(--shadow);
+      transition: .15s ease;
+    }
+    .btn:hover{transform: translateY(-2px); border-color: rgba(255,255,255,.2);}
+    .btn.primary{
+      color:#081024;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      border: none;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+      border:1px solid rgba(255,255,255,.08);
+      padding: 18px; border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-metrics{
+      display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-top:14px;
+    }
+    .metric{
+      background: var(--card);
+      border:1px solid rgba(255,255,255,.06);
+      padding:12px; border-radius:14px; text-align:center;
+    }
+    .metric .num{font-size:20px; font-weight:800;}
+    .metric .label{font-size:12px; color:var(--muted);}
+
+    /* Cards / grids */
+    .grid{display:grid; gap:14px;}
+    .grid.cols-3{grid-template-columns: repeat(3,1fr);}
+    .grid.cols-4{grid-template-columns: repeat(4,1fr);}
+    @media (max-width: 900px){.grid.cols-3,.grid.cols-4{grid-template-columns:1fr 1fr;}}
+    @media (max-width: 560px){.grid.cols-3,.grid.cols-4{grid-template-columns:1fr;}}
+    .card{
+      background: var(--card);
+      border:1px solid rgba(255,255,255,.07);
+      padding:16px; border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: .15s ease;
+    }
+    .card:hover{transform: translateY(-3px);}
+    .card h3{margin:0 0 6px 0; font-size: 18px;}
+    .card p{margin:0; color:var(--muted); font-size: 14px;}
+
+    .pill{
+      display:inline-flex; font-size:12px; font-weight:700; letter-spacing:.2px;
+      padding:6px 10px; border-radius:999px; background: rgba(110,231,255,.12);
+      color: #c7f6ff; border:1px solid rgba(110,231,255,.28);
+    }
+
+    /* Process */
+    .steps{counter-reset: step;}
+    .step{
+      position:relative; padding-left:52px;
+    }
+    .step::before{
+      counter-increment: step;
+      content: counter(step);
+      position:absolute; left:0; top:0;
+      width:36px; height:36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color:#081024; display:grid; place-items:center; font-weight:900;
+    }
+
+    /* Testimonials */
+    .quote{font-size:14px; color:var(--text);}
+    .who{margin-top:10px; font-size:13px; color:var(--muted);}
+
+    /* Contact */
+    .contact-wrap{
+      display:grid; grid-template-columns: 1fr 1fr; gap:16px;
+    }
+    @media (max-width: 800px){.contact-wrap{grid-template-columns:1fr;}}
+    label{font-size:13px; color:var(--muted);}
+    input, textarea{
+      width:100%; margin-top:6px; padding:12px 12px;
+      background: #0c1230; color: var(--text);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 12px; outline:none;
+    }
+    textarea{min-height:120px; resize:vertical;}
+    .form-row{display:grid; gap:12px; grid-template-columns:1fr 1fr;}
+    @media (max-width:560px){.form-row{grid-template-columns:1fr;}}
+    .small{font-size:12px; color:var(--muted);}
+
+    footer{
+      padding: 26px 0; border-top:1px solid rgba(255,255,255,.06); color:var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#top">
+        <div class="logo-badge">M</div>
+        <div>
+          <div>Meep Managed Services</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600">IT managed simply.</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#industries">Who We Help</a>
+        <a href="#why">Why Meep</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Book a Call</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="pill">Managed IT • Cybersecurity • Cloud</span>
+        <h1>Reliable IT support that stays out of your way — and keeps your business running.</h1>
+        <p>
+          Meep Managed Services delivers proactive monitoring, fast helpdesk,
+          and security-first IT management for growing teams.
+          You focus on your work. We’ll handle the tech.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#contact">Get a free assessment</a>
+          <a class="btn" href="#services">See our services</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <div class="num">15 min</div>
+            <div class="label">Typical response time</div>
+          </div>
+          <div class="metric">
+            <div class="num">99.9%</div>
+            <div class="label">Uptime target</div>
+          </div>
+          <div class="metric">
+            <div class="num">Security-first</div>
+            <div class="label">Modern IT stack</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h2 style="margin:0 0 8px 0;font-size:20px;">What we manage</h2>
+        <p style="margin:0 0 12px 0;color:var(--muted);font-size:14px;">
+          One partner for the whole IT lifecycle — devices, users, networks, and cloud.
+        </p>
+        <div class="grid cols-2" style="grid-template-columns:1fr 1fr;">
+          <div class="card">
+            <h3>Helpdesk & Support</h3>
+            <p>Friendly humans, fast answers, and clear fixes.</p>
+          </div>
+          <div class="card">
+            <h3>Endpoint Management</h3>
+            <p>Patches, updates, inventory, and device health.</p>
+          </div>
+          <div class="card">
+            <h3>Cybersecurity</h3>
+            <p>MFA, EDR, backups, and security hardening.</p>
+          </div>
+          <div class="card">
+            <h3>Cloud & Microsoft 365</h3>
+            <p>Licensing, onboarding, and ongoing admin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <h2 class="section-title">Services</h2>
+      <p class="section-sub">Pick what you need, or let us run the whole show.</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Managed IT Support</h3>
+          <p>Unlimited support, proactive monitoring, and patching to prevent issues before they hit you.</p>
+        </div>
+        <div class="card">
+          <h3>Cybersecurity Management</h3>
+          <p>Endpoint protection, MFA, security awareness, and incident response planning.</p>
+        </div>
+        <div class="card">
+          <h3>Cloud Services</h3>
+          <p>Microsoft 365 / Google Workspace setup, migrations, and ongoing admin.</p>
+        </div>
+        <div class="card">
+          <h3>Network & Wi-Fi</h3>
+          <p>Secure, reliable networks for offices, clinics, shops, and remote teams.</p>
+        </div>
+        <div class="card">
+          <h3>Backup & Disaster Recovery</h3>
+          <p>Automated backups, retention policies, and tested recovery plans.</p>
+        </div>
+        <div class="card">
+          <h3>IT Projects & vCIO</h3>
+          <p>Roadmaps, budgeting, vendor management, and infrastructure upgrades.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INDUSTRIES -->
+    <section id="industries">
+      <h2 class="section-title">Who we help</h2>
+      <p class="section-sub">We’re built for organizations that need dependable IT without hiring an in-house team.</p>
+      <div class="grid cols-4">
+        <div class="card"><h3>Small Businesses</h3><p>10–200 employees, on-site or hybrid.</p></div>
+        <div class="card"><h3>Healthcare & Clinics</h3><p>HIPAA-aware security and uptime.</p></div>
+        <div class="card"><h3>Professional Services</h3><p>Law, accounting, agencies, consultancies.</p></div>
+        <div class="card"><h3>Retail & Multi-Site</h3><p>Consistent IT across locations.</p></div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section id="why">
+      <h2 class="section-title">Why Meep</h2>
+      <p class="section-sub">We don’t just “fix stuff.” We keep you stable, secure, and scaling smoothly.</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Proactive by default</h3>
+          <p>Monitoring + patching means fewer outages and less chaos.</p>
+        </div>
+        <div class="card">
+          <h3>No jargon, no mystery</h3>
+          <p>Clear explanations, plain-English options, and predictable pricing.</p>
+        </div>
+        <div class="card">
+          <h3>Security baked in</h3>
+          <p>Modern tools and policies that reduce risk without slowing people down.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-sub">Getting started is simple. Here’s what engagement looks like.</p>
+      <div class="grid cols-3 steps">
+        <div class="card step">
+          <h3>Assess</h3>
+          <p>We review your tech stack, risks, and pain points. You get a clear action plan.</p>
+        </div>
+        <div class="card step">
+          <h3>Stabilize</h3>
+          <p>We patch, secure, and standardize systems so your environment is reliable.</p>
+        </div>
+        <div class="card step">
+          <h3>Manage & improve</h3>
+          <p>Ongoing support, monitoring, and quarterly check-ins to keep you ahead.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <h2 class="section-title">What clients say</h2>
+      <p class="section-sub">Replace these with real quotes when you have them.</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="quote">“Meep cleaned up our systems and we stopped losing time to random IT fires.”</div>
+          <div class="who">— Operations Lead, 40-person firm</div>
+        </div>
+        <div class="card">
+          <div class="quote">“Fast support and zero fluff. They explained everything clearly.”</div>
+          <div class="who">— Founder, multi-site retailer</div>
+        </div>
+        <div class="card">
+          <div class="quote">“Security improved immediately and onboarding new hires is finally smooth.”</div>
+          <div class="who">— Office Manager, clinic</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Let’s talk</h2>
+      <p class="section-sub">Tell us what you’re dealing with. We’ll respond within 1 business day.</p>
+
+      <div class="contact-wrap">
+        <div class="card">
+          <h3 style="margin-top:0;">Contact info</h3>
+          <p><strong>Email:</strong> hello@meepmanaged.com</p>
+          <p><strong>Phone:</strong> (555) 555-5555</p>
+          <p><strong>Location:</strong> Kansas City Metro + Remote</p>
+          <p class="small">Swap these for real details.</p>
+        </div>
+
+        <form class="card" id="contactForm">
+          <div class="form-row">
+            <div>
+              <label>Name
+                <input name="name" required placeholder="Your name"/>
+              </label>
+            </div>
+            <div>
+              <label>Email
+                <input type="email" name="email" required placeholder="you@company.com"/>
+              </label>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label>Company
+              <input name="company" placeholder="Company name"/>
+            </label>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label>What can we help with?
+              <textarea name="message" required placeholder="A quick summary of your IT needs..."></textarea>
+            </label>
+          </div>
+
+          <div style="margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn primary" type="submit">Send message</button>
+            <span class="small">This opens your email app (no backend needed).</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+      <div>© <span id="year"></span> Meep Managed Services. All rights reserved.</div>
+      <div style="opacity:.8;">Built for speed, security, and sanity.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for in-page links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if(id.length > 1){
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // Simple mailto form submit (no backend)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name');
+      const email = data.get('email');
+      const company = data.get('company');
+      const message = data.get('message');
+
+      const subject = encodeURIComponent(`Meep Managed Services inquiry from ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nCompany: ${company}\n\nMessage:\n${message}\n`
+      );
+      window.location.href = `mailto:hello@meepmanaged.com?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
